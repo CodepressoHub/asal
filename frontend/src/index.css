@@ -714,3 +714,85 @@
   .landing button { transition: background-color 0.2s, transform 0.2s, border-color 0.2s; }
   .landing .btn-hop:hover { transform: translateY(-2px); }
 }
+
+/* ======================================================================
+   Signed-in app: same light blue look as the public pages.
+   Scoped to .app-shell so nothing else changes.
+   ====================================================================== */
+.app-shell {
+  --color-acid: #2f6df6;
+  background:
+    radial-gradient(1100px 520px at 8% -8%, #e6eeff 0%, transparent 62%),
+    #f4f7fe !important;
+}
+
+.app-shell .app-panel {
+  border-color: #e3e9f8;
+  box-shadow: 0 34px 64px -40px rgba(47, 109, 246, 0.45), 0 2px 8px rgba(16, 24, 40, 0.04);
+}
+@media (min-width: 1024px) {
+  .app-shell .app-panel { border-radius: 28px; }
+}
+
+.app-shell [class*="border-[#e5e5e5]"],
+.app-shell [class*="border-[#e3e3e3]"] { border-color: #e6ecfa; }
+
+.app-shell .eyebrow-side {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #7f8db3;
+}
+
+/* sidebar: pill items, blue active state */
+.app-shell aside li > button { border-radius: 9999px; transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.app-shell aside li > button[aria-current="page"] {
+  background: #2f6df6;
+  box-shadow: 0 12px 24px -12px rgba(47, 109, 246, 0.8);
+}
+.app-shell aside li > button:not([aria-current="page"]):hover { background: #e9f0ff; color: #1d3f9e; transform: translateX(3px); }
+
+/* header: pill search, round icon buttons */
+.app-shell header label { border-radius: 9999px; border-color: #dfe7fa; transition: box-shadow .2s, border-color .2s; }
+.app-shell header label:focus-within { border-color: #2f6df6; box-shadow: 0 0 0 4px rgba(47, 109, 246, 0.14); }
+.app-shell header button[class*="size-11"] { border-radius: 9999px; border-color: #dfe7fa; }
+.app-shell header button[class*="size-11"]:hover { background: #eef3ff; }
+
+/* black buttons become blue pills */
+.app-shell button[class*="bg-[#111]"],
+.app-shell a[class*="bg-[#111]"] { background: #2f6df6; border-radius: 9999px; }
+.app-shell button[class*="bg-[#111]"]:hover:not(:disabled),
+.app-shell a[class*="bg-[#111]"]:hover { background: #2158d6; }
+
+/* cards: soft blue borders and shadow, lift on hover */
+.app-shell #app-main [class*="rounded-[20px]"],
+.app-shell #app-main [class*="rounded-3xl"],
+.app-shell #app-main [class*="rounded-2xl"][class*="border"] {
+  border-color: #e3e9f8;
+  box-shadow: 0 16px 34px -26px rgba(47, 109, 246, 0.35);
+  transition: transform .3s var(--ease-out), box-shadow .3s, border-color .3s;
+}
+.app-shell #app-main li:hover > [class*="rounded-"],
+.app-shell #app-main a[class*="rounded-"]:hover,
+.app-shell #app-main button[class*="rounded-2xl"]:hover { border-color: #b9ccff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* each view settles in, its blocks arriving one after another */
+  .app-shell #app-main > .rise { animation: rise .6s var(--ease-out) backwards; }
+  .app-shell #app-main > .rise > div > *,
+  .app-shell #app-main > .rise > div > div > * { animation: rise .7s var(--ease-out) backwards; }
+  .app-shell #app-main > .rise > div > *:nth-child(1), .app-shell #app-main > .rise > div > div > *:nth-child(1) { animation-delay: .05s; }
+  .app-shell #app-main > .rise > div > *:nth-child(2), .app-shell #app-main > .rise > div > div > *:nth-child(2) { animation-delay: .13s; }
+  .app-shell #app-main > .rise > div > *:nth-child(3), .app-shell #app-main > .rise > div > div > *:nth-child(3) { animation-delay: .21s; }
+  .app-shell #app-main > .rise > div > *:nth-child(4), .app-shell #app-main > .rise > div > div > *:nth-child(4) { animation-delay: .29s; }
+  .app-shell #app-main > .rise > div > *:nth-child(5), .app-shell #app-main > .rise > div > div > *:nth-child(5) { animation-delay: .37s; }
+  .app-shell #app-main > .rise > div > *:nth-child(n+6), .app-shell #app-main > .rise > div > div > *:nth-child(n+6) { animation-delay: .45s; }
+  .app-shell #app-main li:hover > [class*="rounded-"] { transform: translateY(-3px); }
+}
+
+.app-shell button.bg-ink,
+.app-shell a.bg-ink { background: #2f6df6; border-radius: 9999px; }
+.app-shell button.bg-ink:hover:not(:disabled),
+.app-shell a.bg-ink:hover { background: #2158d6; }

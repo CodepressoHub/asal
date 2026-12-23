@@ -12,7 +12,10 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const APP_URL = process.env.APP_URL || 'http://localhost:5173'
-const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../docs/screenshots')
+// SHOT_OUT, SHOT_W and SHOT_H let other projects (for example a portfolio) reuse these shots at their own size.
+const OUT = process.env.SHOT_OUT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../docs/screenshots')
+const WIDTH = Number(process.env.SHOT_W) || 1280
+const HEIGHT = Number(process.env.SHOT_H) || 800
 const QUESTION = 'kemudahan cuti kecederaan'
 const exact = (text) => new RegExp(`^${text}$`, 'i')
 
@@ -22,7 +25,7 @@ await mkdir(OUT, { recursive: true })
 const browser = await chromium
   .launch({ channel: 'chrome', headless: false, args: ['--window-position=-2400,0', '--window-size=1280,900'] })
   .catch(() => chromium.launch())
-const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
+const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 })
 await context.addInitScript(() => localStorage.setItem('asal_lang', 'en'))
 // The visible window draws classic scrollbars; hide them so the pictures match what users see on overlay-scrollbar systems.
 await context.addInitScript(() => {
@@ -77,17 +80,18 @@ try {
   await page.locator('article').first().waitFor()
   await page.waitForTimeout(1500)
   // Size the window to the content so the whole answer and the full cited passage show, with nothing hidden behind the question box.
-  await page.setViewportSize({ width: 1280, height: 1000 })
+  await page.setViewportSize({ width: WIDTH, height: HEIGHT + 200 })
   await page.waitForTimeout(600)
   const extra = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('*')]
     .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight)
     .map((el) => el.scrollHeight - el.clientHeight)))
-  await page.setViewportSize({ width: 1280, height: Math.min(1000 + extra + 24, 1900) })
+  await page.setViewportSize({ width: WIDTH, height: process.env.SHOT_W ? HEIGHT : Math.min(HEIGHT + 200 + extra + 24, 1900) })
   await page.waitForTimeout(900)
   console.log(`answer window height: ${1000 + extra + 24}`)
   await shot('ask-answer')
-  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.setViewportSize({ width: WIDTH, height: HEIGHT })
 
+  if (process.env.DEBUG_SHOTS) console.log('BUTTONS:', JSON.stringify((await page.locator('button, a').allInnerTexts()).map((t) => t.trim()).filter(Boolean)), 'URL:', page.url())
   await page.getByRole('button', { name: /open original/i }).first().click()
   await page.locator('#source-title').waitFor()
   await page.waitForTimeout(2500) // let the PDF render in the frame

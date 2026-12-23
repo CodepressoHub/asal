@@ -59,16 +59,16 @@ import { useHashPage } from './lib/useHashPage.js'
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
 const inputClass =
-  'w-full rounded-xl border border-[#e5e5e5] bg-white px-4 py-3 text-base text-[#1a1a1a] transition-colors placeholder:text-[#888] focus:border-[#3b5bdb] focus:outline-none'
+  'w-full rounded-xl border border-[#e5e5e5] bg-white px-4 py-3 text-base text-[#1a1a1a] transition-colors placeholder:text-[#888] focus:border-[#2f6df6] focus:outline-none'
 /* on paper */
 const primaryButton =
-  'inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-[#111] px-5 text-base text-white transition-colors hover:bg-[#333] disabled:bg-[#e5e5e5] disabled:text-[#888]'
+  'inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#2f6df6] px-5 text-base text-white transition-colors hover:bg-[#2158d6] disabled:bg-[#e5e5e5] disabled:text-[#888]'
 const textButton =
-  'inline-flex min-h-8 items-center gap-1.5 text-sm text-[#3b5bdb] transition-colors hover:underline disabled:opacity-50'
+  'inline-flex min-h-8 items-center gap-1.5 text-sm text-[#2f6df6] transition-colors hover:underline disabled:opacity-50'
 const monoLabel = 'font-mono text-xs uppercase tracking-widest text-faint'
 /* on night */
 const textButtonNight =
-  'inline-flex min-h-8 items-center gap-1.5 text-sm text-[#3b5bdb] transition-colors hover:underline disabled:opacity-50'
+  'inline-flex min-h-8 items-center gap-1.5 text-sm text-[#2f6df6] transition-colors hover:underline disabled:opacity-50'
 
 const navGroups = [
   ['shell.menu', ['ask', 'documents', 'history']],
@@ -167,7 +167,7 @@ function FileGlyph({ document, small = false }) {
   )
 }
 
-const avatarTones = ['bg-[#f59f00]', 'bg-[#3b5bdb]', 'bg-[#e8590c]', 'bg-[#2f9e44]', 'bg-[#7048e8]', 'bg-[#495057]']
+const avatarTones = ['bg-[#f59f00]', 'bg-[#2f6df6]', 'bg-[#e8590c]', 'bg-[#2f9e44]', 'bg-[#7048e8]', 'bg-[#495057]']
 function fileTypeLabel(document) {
   const name = (document.original_name || '').toLowerCase()
   if (document.mime_type === 'application/pdf' || name.endsWith('.pdf')) return 'PDF'
@@ -855,16 +855,16 @@ function App() {
               </h3>
               <p className="mt-1 flex items-center gap-2 text-sm text-[#555]">
                 {size && <span>{size}</span>}
-                {size && <span aria-hidden="true" className="size-[5px] rounded-full bg-[#3b5bdb]" />}
+                {size && <span aria-hidden="true" className="size-[5px] rounded-full bg-[#2f6df6]" />}
                 {document.status !== 'ready' && (
                   <>
                     <span className={status.tone}>{t(status.key)}</span>
-                    <span aria-hidden="true" className="size-[5px] rounded-full bg-[#3b5bdb]" />
+                    <span aria-hidden="true" className="size-[5px] rounded-full bg-[#2f6df6]" />
                   </>
                 )}
                 <button
                   type="button"
-                  className="text-[#3b5bdb] hover:underline disabled:opacity-50"
+                  className="text-[#2f6df6] hover:underline disabled:opacity-50"
                   onClick={() => previewDocument(document)}
                   disabled={busy('source')}
                 >
@@ -940,7 +940,7 @@ function App() {
               ) : user?.role === 'admin' && document.status === 'ready' ? (
                 <button
                   type="button"
-                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#3b5bdb] px-3 text-sm text-white hover:bg-[#2f4ac0] disabled:opacity-60"
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#2f6df6] px-3 text-sm text-white hover:bg-[#2158d6] disabled:opacity-60"
                   onClick={() => toggleApproval(document)}
                   disabled={busy('approval')}
                 >
@@ -1404,7 +1404,7 @@ function App() {
           }}
           aria-current={active ? 'page' : undefined}
           className={`flex h-[50px] w-full items-center gap-2.5 rounded-xl px-4 text-base transition-colors ${
-            active ? 'bg-[#3b5bdb] text-white' : 'text-[#333] hover:bg-white'
+            active ? 'bg-[#2f6df6] text-white' : 'text-[#333] hover:bg-white'
           }`}
         >
           <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
@@ -1428,12 +1428,12 @@ function App() {
       <nav aria-label={t('nav.main')} className="mt-10 flex-1 overflow-y-auto">
         {navGroups.map(([labelKey, ids]) => (
           <div key={labelKey} className="border-b border-[#e3e3e3] pb-4 [&+div]:mt-5">
-            <p className="pb-2.5 text-base uppercase text-[#333]">{t(labelKey)}</p>
+            <p className="eyebrow-side pb-2.5">{t(labelKey)}</p>
             <ul className="grid gap-1">{ids.map(navButton)}</ul>
           </div>
         ))}
         <div className="mt-5">
-          <p className="flex items-center justify-between pb-2.5 text-base uppercase text-[#333]">
+          <p className="flex items-center justify-between eyebrow-side pb-2.5">
             {t('nav.documents')}
             <button
               type="button"
@@ -1596,7 +1596,7 @@ function App() {
             return (
               <li key={document.id}>
                 <label className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 ${on ? 'bg-[#f0f4ff]' : 'hover:bg-[#f7f7f7]'}`}>
-                  <input type="checkbox" className="size-4 shrink-0 accent-[#3b5bdb]" checked={on} onChange={() => toggleSelected(document.id)} />
+                  <input type="checkbox" className="size-4 shrink-0 accent-[#2f6df6]" checked={on} onChange={() => toggleSelected(document.id)} />
                   <FileGlyph document={document} small />
                   <span className="min-w-0">
                     <span className="block truncate text-sm text-[#1a1a1a]">{document.title}</span>
@@ -1610,7 +1610,7 @@ function App() {
         </ul>
         <div className="mt-3 flex items-center justify-between border-t border-[#ececec] pt-3 text-sm">
           <span className="text-[#555]">{scopeLabel}</span>
-          <button type="button" className="text-[#3b5bdb] hover:underline disabled:opacity-40" disabled={!selectedIds.length} onClick={() => setSelectedIds([])}>
+          <button type="button" className="text-[#2f6df6] hover:underline disabled:opacity-40" disabled={!selectedIds.length} onClick={() => setSelectedIds([])}>
             {t('ask.clearSel')}
           </button>
         </div>
@@ -1631,7 +1631,7 @@ function App() {
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm hover:bg-[#f5f5f5] ${selectedIds.length ? 'text-[#3b5bdb]' : 'text-[#1a1a1a]'}`}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm hover:bg-[#f5f5f5] ${selectedIds.length ? 'text-[#2f6df6]' : 'text-[#1a1a1a]'}`}
             aria-expanded={scopeOpen}
             aria-controls="scope-panel"
             onClick={() => setScopeOpen((open) => !open)}
@@ -1672,7 +1672,7 @@ function App() {
       />
       <button
         type="submit"
-        className="grid size-11 shrink-0 place-items-center rounded-full bg-[#3b5bdb] text-white transition-colors hover:bg-[#2f4ac0] disabled:bg-[#e5e5e5] disabled:text-[#999]"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-[#2f6df6] text-white transition-colors hover:bg-[#2158d6] disabled:bg-[#e5e5e5] disabled:text-[#999]"
         disabled={!question.trim() || loading === 'ask'}
         aria-label={t('ask.submit')}
       >
@@ -1683,7 +1683,7 @@ function App() {
   )
 
   return (
-    <div className="app-flat min-h-screen bg-[#f5f5f5] text-[#1a1a1a] lg:flex lg:h-screen lg:overflow-hidden lg:py-3 lg:pr-3">
+    <div className="app-flat app-shell min-h-screen text-[#1a1a1a] lg:flex lg:h-screen lg:overflow-hidden lg:py-3 lg:pr-3">
       <aside className="hidden w-[272px] shrink-0 px-4 pb-1 pt-4 lg:block" aria-label={t('nav.main')}>
         {sidebar}
       </aside>
@@ -1695,7 +1695,7 @@ function App() {
         </div>
       )}
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col border border-[#e5e5e5] bg-white lg:min-h-0 lg:rounded-[20px]">
+      <div className="app-panel flex min-h-screen min-w-0 flex-1 flex-col border border-[#e5e5e5] bg-white lg:min-h-0 lg:rounded-[20px]">
         {demo && (
           <p role="status" className="border-b border-[#e5e5e5] bg-[#fff8e1] px-5 py-1.5 text-center text-xs text-[#5c4a00]">
             {t('demo.banner')}
@@ -1718,7 +1718,7 @@ function App() {
                           {label}
                         </span>
                       ) : (
-                        <button type="button" className="inline-flex max-w-[12rem] items-center gap-1 truncate hover:text-[#3b5bdb]" onClick={onClick}>
+                        <button type="button" className="inline-flex max-w-[12rem] items-center gap-1 truncate hover:text-[#2f6df6]" onClick={onClick}>
                           {index === 0 && <House size={12} className="shrink-0" aria-hidden="true" />}
                           <span className="truncate">{label}</span>
                         </button>
@@ -1730,7 +1730,7 @@ function App() {
             </nav>
             <h1 className="mt-0.5 truncate text-xl font-medium tracking-tight text-[#1a1a1a]">{t(`nav.${activeView}`)}</h1>
           </div>
-          <label className="hidden h-11 w-[320px] items-center gap-2 rounded-xl border border-[#e5e5e5] bg-white px-4 focus-within:border-[#3b5bdb] md:flex">
+          <label className="hidden h-11 w-[320px] items-center gap-2 rounded-xl border border-[#e5e5e5] bg-white px-4 focus-within:border-[#2f6df6] md:flex">
             <Search size={21} strokeWidth={1.6} className="shrink-0 text-[#333]" aria-hidden="true" />
             <span className="sr-only">{t('shell.search')}</span>
             <input
@@ -1824,7 +1824,7 @@ function App() {
                                     <button
                                       type="button"
                                       key={word}
-                                      className="h-9 rounded-lg border border-[#3b5bdb] px-3 text-sm text-[#3b5bdb] hover:bg-[#3b5bdb] hover:text-white"
+                                      className="h-9 rounded-lg border border-[#2f6df6] px-3 text-sm text-[#2f6df6] hover:bg-[#2f6df6] hover:text-white"
                                       onClick={() => askWithCorrection(answerChat, item.term, word)}
                                     >
                                       {word}
@@ -1843,7 +1843,7 @@ function App() {
                 /* ---- home: greeting, stats, top priority, recent documents, questions, activity ---- */
                 <div>
                   <h2 className="text-2xl font-medium leading-tight tracking-tight sm:text-[28px]">
-                    <span className="rounded-xl bg-[#E6F23A] px-2 text-[#1a1a1a]">{t(`home.greet.${dayPart}`, { name: firstName || '' })}</span>
+                    <span className="text-[#2f6df6]">{t(`home.greet.${dayPart}`, { name: firstName || '' })}</span>
                   </h2>
                   <p className="mt-2 text-sm text-[#666]">
                     {todayLabel} · {attentionLine}
@@ -1857,7 +1857,7 @@ function App() {
                       <li key={label}>
                         <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-[#555] hover:bg-[#f5f5f5]" onClick={onClick}>
                           <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
-                          <span className="font-semibold tabular-nums text-[#1a1a1a]">{value}</span>
+                          <span className="font-semibold tabular-nums text-[#1a1a1a]"><CountUp to={Number(value) || 0} delay={200} duration={900} /></span>
                           {label}
                         </button>
                       </li>
@@ -1911,7 +1911,7 @@ function App() {
                         ))}
                       </ul>
                     ) : (
-                      <button type="button" className="mt-3 text-base text-[#3b5bdb] hover:underline" onClick={() => setUploadOpen(true)}>
+                      <button type="button" className="mt-3 text-base text-[#2f6df6] hover:underline" onClick={() => setUploadOpen(true)}>
                         {t('ask.addFirst')}
                       </button>
                     )}
@@ -1945,7 +1945,7 @@ function App() {
                           ))}
                         </ul>
                       ) : (
-                        <button type="button" className="mt-3 px-5 text-left text-base text-[#3b5bdb] hover:underline" onClick={() => applyStarter(t('sample.question'))}>
+                        <button type="button" className="mt-3 px-5 text-left text-base text-[#2f6df6] hover:underline" onClick={() => applyStarter(t('sample.question'))}>
                           {t('sample.question')}
                         </button>
                       )}
@@ -1964,7 +1964,7 @@ function App() {
                             </span>
                             <span className="min-w-0">
                               <span className="block text-sm text-[#1a1a1a]">
-                                <span className="font-medium">{item.who}</span> {item.verb} <span className="text-[#3b5bdb]">{item.title}</span>
+                                <span className="font-medium">{item.who}</span> {item.verb} <span className="text-[#2f6df6]">{item.title}</span>
                               </span>
                               <span className="block text-xs text-[#777]">{relativeTime(item.at)}</span>
                             </span>
@@ -2008,7 +2008,7 @@ function App() {
                     onClick={() => setDocumentFilter(filter)}
                     className={`inline-flex h-[46px] items-center gap-2 rounded-xl border px-3.5 text-base transition-colors ${
                       documentFilter === filter
-                        ? 'border-[#3b5bdb] bg-[#3b5bdb] text-white'
+                        ? 'border-[#2f6df6] bg-[#2f6df6] text-white'
                         : 'border-[#e5e5e5] bg-white text-[#333] hover:bg-[#f7f7f7]'
                     }`}
                   >
@@ -2036,7 +2036,7 @@ function App() {
                         role="menuitemradio"
                         aria-checked={docSort === key}
                         key={key}
-                        className={`flex min-h-9 w-full items-center justify-between rounded-lg px-3 text-left text-sm hover:bg-[#f5f5f5] ${docSort === key ? 'text-[#3b5bdb]' : 'text-[#1a1a1a]'}`}
+                        className={`flex min-h-9 w-full items-center justify-between rounded-lg px-3 text-left text-sm hover:bg-[#f5f5f5] ${docSort === key ? 'text-[#2f6df6]' : 'text-[#1a1a1a]'}`}
                         onClick={() => {
                           setDocSort(key)
                           setSortOpen(false)
@@ -2221,7 +2221,7 @@ function App() {
                 <label className="grid gap-1.5 text-sm text-[#1a1a1a]">
                   {t('lib.title')} <span className="sr-only">{t('lib.optional')}</span>
                   <input
-                    className="h-12 rounded-xl border border-[#e5e5e5] px-4 text-base placeholder:text-[#888] focus:border-[#3b5bdb] focus:outline-none"
+                    className="h-12 rounded-xl border border-[#e5e5e5] px-4 text-base placeholder:text-[#888] focus:border-[#2f6df6] focus:outline-none"
                     type="text"
                     placeholder={t('lib.titlePlaceholder')}
                     value={uploadTitle}
@@ -2318,7 +2318,7 @@ function App() {
                           setHistPage(0)
                         }}
                         className={`h-[46px] rounded-xl border px-3.5 text-base transition-colors ${
-                          histRange === range ? 'border-[#3b5bdb] bg-[#3b5bdb] text-white' : 'border-[#e5e5e5] bg-white text-[#333] hover:bg-[#f7f7f7]'
+                          histRange === range ? 'border-[#2f6df6] bg-[#2f6df6] text-white' : 'border-[#e5e5e5] bg-white text-[#333] hover:bg-[#f7f7f7]'
                         }`}
                       >
                         {t(`hist.range.${range}`)}
@@ -2368,7 +2368,7 @@ function App() {
                         <th scope="col" className="w-12 py-3 pl-5 pr-2">
                           <input
                             type="checkbox"
-                            className="size-4 accent-[#3b5bdb]"
+                            className="size-4 accent-[#2f6df6]"
                             aria-label={t('hist.selectAll')}
                             checked={histPageRows.length > 0 && histPageRows.every((chat) => histSelected.includes(chat.id))}
                             onChange={(event) => {
@@ -2419,7 +2419,7 @@ function App() {
                               <td className="py-3.5 pl-5 pr-2">
                                 <input
                                   type="checkbox"
-                                  className="size-4 accent-[#3b5bdb]"
+                                  className="size-4 accent-[#2f6df6]"
                                   aria-label={t('hist.selectRow', { q: chat.question })}
                                   checked={picked}
                                   onChange={() => {
@@ -2429,7 +2429,7 @@ function App() {
                                 />
                               </td>
                               <td className="px-3 py-3.5">
-                                <button type="button" className="line-clamp-2 text-left text-base text-[#1a1a1a] hover:text-[#3b5bdb]" aria-expanded={open} onClick={() => setOpenChatId(open ? null : chat.id)}>
+                                <button type="button" className="line-clamp-2 text-left text-base text-[#1a1a1a] hover:text-[#2f6df6]" aria-expanded={open} onClick={() => setOpenChatId(open ? null : chat.id)}>
                                   {chat.question}
                                 </button>
                               </td>
