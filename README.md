@@ -8,7 +8,7 @@ Works with Malay and English documents, in a bilingual interface.
 
 ## See it in action
 
-![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif?v=20261223c)
+![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif?v=20261223d)
 
 About 30 seconds: sign in, ask a question, read the answer and check the passage it came from.
 Longer lesson videos for each part of the app are in [frontend/public/learn](frontend/public/learn).
@@ -19,60 +19,60 @@ Longer lesson videos for each part of the app are in [frontend/public/learn](fro
   <tr>
     <td width="50%" valign="top">
       <b>A public front page</b><br>
-      <img src="docs/screenshots/landing.png?v=20261223c" alt="Landing page with headline, sign-in panel, stats and an example answer" width="100%"><br>
+      <img src="docs/screenshots/landing.png?v=20261223d" alt="Landing page with headline, sign-in panel, stats and an example answer" width="100%"><br>
       A clear first impression, in English and Malay, with About and Get to know pages.
     </td>
     <td width="50%" valign="top">
       <b>Answers you can check</b><br>
-      <img src="docs/screenshots/ask-answer.png?v=20261223c" alt="Answer with the cited passage highlighted beside it" width="100%"><br>
+      <img src="docs/screenshots/ask-answer.png?v=20261223d" alt="Answer with the cited passage highlighted beside it" width="100%"><br>
       Every answer comes from your documents and names the page it used.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <b>Open the original page</b><br>
-      <img src="docs/screenshots/source-preview.png?v=20261223c" alt="Source dialog with the highlighted passage above the original PDF" width="100%"><br>
+      <img src="docs/screenshots/source-preview.png?v=20261223d" alt="Source dialog with the highlighted passage above the original PDF" width="100%"><br>
       One click shows the cited passage above the original PDF.
     </td>
     <td width="50%" valign="top">
       <b>Semantic and keyword search</b><br>
-      <img src="docs/screenshots/semantic-demo.png?v=20261223c" alt="Interactive demo comparing keyword, semantic and hybrid search" width="100%"><br>
+      <img src="docs/screenshots/semantic-demo.png?v=20261223d" alt="Interactive demo comparing keyword, semantic and hybrid search" width="100%"><br>
       An English question can find a Malay passage when an embedding service is on.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <b>A library with approvals</b><br>
-      <img src="docs/screenshots/documents-library.png?v=20261223c" alt="Document library with a pending upload and an Approve button" width="100%"><br>
+      <img src="docs/screenshots/documents-library.png?v=20261223d" alt="Document library with a pending upload and an Approve button" width="100%"><br>
       Members' uploads wait for an admin to approve them before anyone can ask about them.
     </td>
     <td width="50%" valign="top">
       <b>A home that starts the work</b><br>
-      <img src="docs/screenshots/ask-home.png?v=20261223c" alt="Home with greeting, question box, top priority and recent activity" width="100%"><br>
+      <img src="docs/screenshots/ask-home.png?v=20261223d" alt="Home with greeting, question box, top priority and recent activity" width="100%"><br>
       Ask, see what needs your attention and pick up where you left off.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <b>History you can search</b><br>
-      <img src="docs/screenshots/history-table.png?v=20261223c" alt="History table with search, date filters and CSV export" width="100%"><br>
+      <img src="docs/screenshots/history-table.png?v=20261223d" alt="History table with search, date filters and CSV export" width="100%"><br>
       Re-ask, review or export past questions and their sources.
     </td>
     <td width="50%" valign="top">
       <b>Teams and plan limits</b><br>
-      <img src="docs/screenshots/settings-plan-usage.png?v=20261223c" alt="Settings with plan usage and a members table" width="100%"><br>
+      <img src="docs/screenshots/settings-plan-usage.png?v=20261223d" alt="Settings with plan usage and a members table" width="100%"><br>
       Each organisation is isolated, with roles and usage against its plan.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <b>About the project</b><br>
-      <img src="docs/screenshots/about.png?v=20261223c" alt="About page with the problem, the approach and the technology chips" width="100%"><br>
+      <img src="docs/screenshots/about.png?v=20261223d" alt="About page with the problem, the approach and the technology chips" width="100%"><br>
       What Asal is for, what it does and what it does not do.
     </td>
     <td width="50%" valign="top">
       <b>Learn how it works</b><br>
-      <img src="docs/screenshots/get-to-know.png?v=20261223c" alt="Get to know page explaining RAG, with an interactive search demo" width="100%"><br>
+      <img src="docs/screenshots/get-to-know.png?v=20261223d" alt="Get to know page explaining RAG, with an interactive search demo" width="100%"><br>
       Plain-language pages on RAG, search and citations, in English and Malay.
     </td>
   </tr>

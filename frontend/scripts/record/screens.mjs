@@ -76,9 +76,15 @@ try {
   await page.getByRole('button', { name: /new question/i }).waitFor()
   await page.locator('article').first().waitFor()
   await page.waitForTimeout(1500)
-  // Taller window for this one so the whole answer and its cited passage fit above the question box.
-  await page.setViewportSize({ width: 1280, height: 1060 })
-  await page.waitForTimeout(800)
+  // Size the window to the content so the whole answer and the full cited passage show, with nothing hidden behind the question box.
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  await page.waitForTimeout(600)
+  const extra = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('*')]
+    .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight)
+    .map((el) => el.scrollHeight - el.clientHeight)))
+  await page.setViewportSize({ width: 1280, height: Math.min(1000 + extra + 24, 1900) })
+  await page.waitForTimeout(900)
+  console.log(`answer window height: ${1000 + extra + 24}`)
   await shot('ask-answer')
   await page.setViewportSize({ width: 1280, height: 800 })
 
