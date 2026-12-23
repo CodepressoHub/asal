@@ -6,11 +6,11 @@ A portfolio project (MVP / proof of concept) showing retrieval-augmented
 generation (RAG) with semantic search, built with Laravel, React and Docker.
 Works with Malay and English documents, in a bilingual interface.
 
-![Asal answer extracted from a circular, with the question as the headline and the cited passage highlighted beside it](docs/screenshots/ask-answer-citations.png)
+![Asal landing page: "Answers you can check, line by line", with a sign-in panel and an example answer](docs/screenshots/landing.png?v=20261223b)
 
 ## See it in action
 
-![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif)
+![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif?v=20261223b)
 
 About 30 seconds: sign in, ask a question, read the answer and check the passage it came from.
 Longer lesson videos for each part of the app are in [frontend/public/learn](frontend/public/learn).
@@ -19,12 +19,13 @@ Longer lesson videos for each part of the app are in [frontend/public/learn](fro
 
 | | |
 | --- | --- |
-| **Answers you can check**<br>![Answer with the cited passage highlighted beside it](docs/screenshots/ask-answer-citations.png)<br>Every answer comes from your documents and names the page it used. | **Open the original page**<br>![Source dialog with the highlighted passage above the original PDF](docs/screenshots/source-preview.png)<br>One click shows the cited passage above the original PDF. |
-| **Semantic and keyword search**<br>![Interactive demo comparing keyword, semantic and hybrid search](docs/screenshots/semantic-demo.png)<br>An English question can find a Malay passage when an embedding service is on. | **A library with approvals**<br>![Document library with status filters and file cards](docs/screenshots/documents-library.png)<br>Members' uploads wait for an admin to approve them before anyone can ask about them. |
-| **History you can search**<br>![History table with search, date filters and CSV export](docs/screenshots/history-table.png)<br>Re-ask, review or export past questions and their sources. | **Teams and plan limits**<br>![Settings with plan usage and a members table](docs/screenshots/settings-plan-usage.png)<br>Each organisation is isolated, with roles and usage against its plan. |
-| **A home that starts the work**<br>![Home with greeting, question box, stats and recent activity](docs/screenshots/ask-home.png)<br>Ask, see what needs attention and pick up where you left off. | **Learn how it works**<br>![Get to know page explaining RAG, with an interactive search demo](docs/screenshots/get-to-know.png)<br>Plain-language pages on RAG, search and citations, in English and Malay. |
+| **Answers you can check**<br>![Answer with the cited passage highlighted beside it](docs/screenshots/ask-answer-citations.png?v=20261223b)<br>Every answer comes from your documents and names the page it used. | **Open the original page**<br>![Source dialog with the highlighted passage above the original PDF](docs/screenshots/source-preview.png?v=20261223b)<br>One click shows the cited passage above the original PDF. |
+| **Semantic and keyword search**<br>![Interactive demo comparing keyword, semantic and hybrid search](docs/screenshots/semantic-demo.png?v=20261223b)<br>An English question can find a Malay passage when an embedding service is on. | **A library with approvals**<br>![Document library with status filters and file cards](docs/screenshots/documents-library.png?v=20261223b)<br>Members' uploads wait for an admin to approve them before anyone can ask about them. |
+| **History you can search**<br>![History table with search, date filters and CSV export](docs/screenshots/history-table.png?v=20261223b)<br>Re-ask, review or export past questions and their sources. | **Teams and plan limits**<br>![Settings with plan usage and a members table](docs/screenshots/settings-plan-usage.png?v=20261223b)<br>Each organisation is isolated, with roles and usage against its plan. |
+| **A public front page**<br>![Landing page with headline, sign-in panel, stats and an example answer](docs/screenshots/landing.png?v=20261223b)<br>A clear first impression, in English and Malay, with About and Get to know pages. | **About the project**<br>![About page with the problem, the approach and the technology chips](docs/screenshots/about.png?v=20261223b)<br>What Asal is for, what it does and what it does not do. |
+| **A home that starts the work**<br>![Home with greeting, question box, stats and recent activity](docs/screenshots/ask-home.png?v=20261223b)<br>Ask, see what needs attention and pick up where you left off. | **Learn how it works**<br>![Get to know page explaining RAG, with an interactive search demo](docs/screenshots/get-to-know.png?v=20261223b)<br>Plain-language pages on RAG, search and citations, in English and Malay. |
 
-The sign-in page and the **About** page are in [docs/screenshots](docs/screenshots) as well.
+All screenshots are in [docs/screenshots](docs/screenshots).
 
 ## Highlights
 
