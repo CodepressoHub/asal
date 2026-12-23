@@ -598,11 +598,64 @@
   font-family: var(--font-ui);
 }
 
-/* Landing: the key phrases get a lime marker, the brand accent for first impressions. */
+/* Landing: key phrases are set in the accent blue, no marker. */
 .landing .em {
-  color: #1a1a1a;
-  padding: 0 0.08em;
-  background: linear-gradient(transparent 14%, #e6f23a 14% 90%, transparent 90%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--color-acid);
+  padding: 0;
+  background: none;
+}
+
+/*
+  Public pages (signed out): a light, airy SaaS look with one bright blue.
+  Scoped to .landing so the signed-in app keeps its own style.
+*/
+.landing {
+  --color-acid: #2f6df6;
+  --color-ink-soft: #4b5160;
+  background: #f4f7fe !important;
+}
+
+.landing .eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-acid);
+}
+
+.landing .em {
+  color: var(--color-acid);
+}
+
+.landing .landing-card {
+  border: 1px solid #e3e9f8;
+  background: #fff;
+  box-shadow: 0 24px 48px -28px rgba(47, 109, 246, 0.35), 0 2px 6px rgba(16, 24, 40, 0.04);
+}
+
+.landing .landing-band {
+  background: #f4f7fe;
+  border-radius: 28px;
+}
+
+.landing .plan-featured {
+  background: #2f6df6;
+  border-color: #2f6df6;
+  box-shadow: 0 28px 50px -24px rgba(47, 109, 246, 0.7);
+}
+
+.landing .plan-featured,
+.landing .plan-featured * {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.landing .landing-primary {
+  background: #2f6df6;
+  border-radius: 9999px;
+}
+
+.landing .landing-primary:hover:not(:disabled) {
+  background: #2158d6;
 }

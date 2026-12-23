@@ -108,6 +108,11 @@ export const messages = {
     'status.failed': 'Extraction failed',
 
     'login.tagline': 'Circulars · SOPs · contracts. Answered, then proven.',
+    'land.start': 'Get started',
+    'land.watch': 'Watch video',
+    'land.stat.1': 'Benchmark questions',
+    'land.stat.2': 'Languages (BM and EN)',
+    'land.stat.3': 'Sample documents',
     'login.blurb': 'Asal uses retrieval-augmented generation (RAG) to find relevant passages in your documents and answer with citations you can open.',
     'login.l1': 'Answers you',
     'login.l2a': 'can ',
@@ -476,6 +481,11 @@ export const messages = {
     'status.failed': 'Pengekstrakan gagal',
 
     'login.tagline': 'Pekeliling · SOP · kontrak. Dijawab, kemudian dibuktikan.',
+    'land.start': 'Mulakan',
+    'land.watch': 'Tonton video',
+    'land.stat.1': 'Soalan penanda aras',
+    'land.stat.2': 'Bahasa (BM dan EN)',
+    'land.stat.3': 'Dokumen contoh',
     'login.blurb': 'Asal menggunakan retrieval-augmented generation (RAG) untuk mencari petikan yang berkaitan dalam dokumen anda dan memberikan jawapan dengan rujukan yang boleh dibuka.',
     'login.l1': 'Jawapan yang',
     'login.l2a': 'boleh anda ',

@@ -48,7 +48,7 @@ import ReadingRoom, { ReadingRoomSkeleton } from './components/ReadingRoom.jsx'
 import LangSwitch from './components/LangSwitch.jsx'
 import Wordmark from './components/Wordmark.jsx'
 import LearnPage from './components/learn/LearnPage.jsx'
-import { AboutPage, Badge, GetToKnowPage, PublicNav, TechChips, TechStrip } from './components/public/PublicPages.jsx'
+import { AboutPage, Badge, GetToKnowPage, PublicNav, TechStrip } from './components/public/PublicPages.jsx'
 import { learnText } from './content/lessons.js'
 import { policyContent, policyList } from './content/policies.js'
 import { useI18n } from './i18n/context.js'
@@ -66,11 +66,8 @@ const textButton =
   'inline-flex min-h-8 items-center gap-1.5 text-sm text-[#3b5bdb] transition-colors hover:underline disabled:opacity-50'
 const monoLabel = 'font-mono text-xs uppercase tracking-widest text-faint'
 /* on night */
-const acidButton =
-  'inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-[#111] px-5 text-base text-white transition-colors hover:bg-[#333] disabled:bg-[#e5e5e5] disabled:text-[#888]'
 const textButtonNight =
   'inline-flex min-h-8 items-center gap-1.5 text-sm text-[#3b5bdb] transition-colors hover:underline disabled:opacity-50'
-const monoNight = 'font-mono text-xs uppercase tracking-widest text-bone/60'
 
 const navGroups = [
   ['shell.menu', ['ask', 'documents', 'history']],
@@ -977,18 +974,24 @@ function App() {
     const sampleChat = buildSample(t)
 
     return (
-      <main className="app-flat landing min-h-screen bg-[#f5f5f5] text-ink lg:p-4">
+      <main className="app-flat landing min-h-screen text-ink lg:p-4">
         <div className="mx-auto flex min-h-screen max-w-[1360px] flex-col border border-[#e8e8ec] bg-white px-5 py-5 sm:px-10 lg:min-h-[calc(100vh-2rem)] lg:rounded-[28px] lg:px-12 lg:shadow-[0_24px_60px_-30px_rgba(16,24,40,0.25)]">
-          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-[#e8e8ec] pb-5">
+          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pb-5">
             <a href="#/" className="no-underline">
               <Wordmark />
             </a>
             <div className="order-3 flex w-full justify-center sm:order-none sm:w-auto">
               <PublicNav page={publicPage} />
             </div>
-            <div className="flex items-center gap-5">
-              <p className={`${monoNight} hidden max-w-[17rem] text-right xl:block`}>{t('login.tagline')}</p>
+            <div className="flex items-center gap-4">
               <LangSwitch />
+              <button
+                type="button"
+                className="inline-flex h-10 items-center rounded-full bg-[#2f6df6] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#2158d6]"
+                onClick={() => { setMode('login'); setShowLogin(true); window.location.hash = '#/'; window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+              >
+                {t('login.open')}
+              </button>
             </div>
           </header>
 
@@ -1009,14 +1012,38 @@ function App() {
                     <span className="em">{t('login.l3')}</span>
                   </h1>
 
-                  <p className="mt-8 max-w-md t-body text-bone/75">
+                  <p className="mt-6 max-w-md t-body text-bone/75">
                     {t('login.blurb')}
                   </p>
-                  <TechChips />
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      className="inline-flex h-12 items-center gap-2 rounded-full bg-[#2f6df6] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#2158d6]"
+                      onClick={() => { setMode('login'); setShowLogin(true) }}
+                    >
+                      {t('land.start')}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="inline-flex h-12 items-center rounded-full border border-[#2f6df6] px-7 text-sm font-semibold text-[#2f6df6] transition-colors hover:bg-[#eef3ff]"
+                      onClick={() => document.getElementById('tut-title')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                    >
+                      {t('land.watch')}
+                    </button>
+                  </div>
+                  <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+                    {[[24, 1], [2, 2], [5, 3]].map(([value, n]) => (
+                      <div key={n}>
+                        <dd className="text-3xl font-semibold tracking-tight text-ink">{value}</dd>
+                        <dt className="mt-1 text-sm text-faint">{t(`land.stat.${n}`)}</dt>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
 
-                <section className="order-2 min-w-0 self-start rounded-[28px] border border-[#e8e8ec] bg-[#fafafa] p-5 text-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-3" aria-labelledby="signin-title">
-                  <p className={`${monoLabel} mb-2`}>{t('login.eyebrow')}</p>
+                <section className="order-2 min-w-0 self-start landing-card rounded-[28px] p-5 text-ink sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-3" aria-labelledby="signin-title">
+                  <p className="eyebrow mb-2">{t('login.eyebrow').replace(/^\/\s*/, '')}</p>
                   <h2 id="signin-title" className="t-h2 text-ink">
                     {t('login.title')}
                   </h2>
@@ -1024,7 +1051,7 @@ function App() {
 
                   {!showLogin ? (
                     <div className="mt-6 grid gap-3">
-                      <button type="button" className={`${primaryButton} min-h-12 w-full`} onClick={() => { setMode('login'); setShowLogin(true) }} aria-expanded="false" aria-controls="signin-form">
+                      <button type="button" className={`${primaryButton} landing-primary min-h-12 w-full`} onClick={() => { setMode('login'); setShowLogin(true) }} aria-expanded="false" aria-controls="signin-form">
                         {t('login.open')}
                         <ArrowRight size={18} aria-hidden="true" />
                       </button>
@@ -1119,7 +1146,7 @@ function App() {
                       </p>
                     )}
 
-                    <button type="submit" className={`${primaryButton} mt-1 min-h-12 w-full`} disabled={loading === 'login'}>
+                    <button type="submit" className={`${primaryButton} landing-primary mt-1 min-h-12 w-full`} disabled={loading === 'login'}>
                       {loading === 'login' ? <Loader2 className="animate-spin" size={18} aria-hidden="true" /> : null}
                       {loading === 'login' ? t('login.submitting') : mode === 'signup' ? t('signup.submit') : t('login.submit')}
                       {loading !== 'login' && <ArrowRight size={18} aria-hidden="true" />}
@@ -1140,9 +1167,9 @@ function App() {
                 </section>
 
                 <div className="relative order-3 min-w-0 max-w-2xl lg:col-start-1 lg:row-start-2 lg:mt-4">
-                  <p className={`${monoNight} mb-4`}>{t('login.example')}</p>
+                  <p className={`eyebrow mb-4`}>{t('login.example').replace(/^\/\s*/, '')}</p>
                   <div className="folio-stack" data-sheets="3">
-                    <div className="glass rounded-[24px] p-5 text-ink sm:p-8">
+                    <div className="landing-card rounded-[24px] p-5 text-ink sm:p-8">
                       <p className="mb-5 t-lead text-ink-soft">{sampleChat.question}</p>
                       <Finding chat={sampleChat} readOnly stacked />
                     </div>
@@ -1154,7 +1181,7 @@ function App() {
 
               <section className="mt-16 grid items-center gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" aria-labelledby="tut-title">
                 <div>
-                  <p className={`${monoNight} mb-2`}>{t('tut.eyebrow')}</p>
+                  <p className={`eyebrow mb-2`}>{t('tut.eyebrow').replace(/^\/\s*/, '')}</p>
                   <h2 id="tut-title" className="t-title text-bone">{t('tut.title')}</h2>
                   <p className="mt-4 max-w-md t-body text-bone/75">{t('tut.body')}</p>
                 </div>
@@ -1177,7 +1204,7 @@ function App() {
 
               <section className="mt-16 grid items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" aria-labelledby="sem-title">
                 <div>
-                  <p className={`${monoNight} mb-2`}>{t('sem.eyebrow')}</p>
+                  <p className={`eyebrow mb-2`}>{t('sem.eyebrow').replace(/^\/\s*/, '')}</p>
                   <h2 id="sem-title" className="t-title text-bone">{t('sem.title')}</h2>
                   <p className="mt-4 max-w-md t-body text-bone/75">{t('sem.body')}</p>
                 </div>
@@ -1196,16 +1223,16 @@ function App() {
               </section>
 
               <section className="mt-16" aria-labelledby="saas-title">
-                <p className={`${monoNight} mb-2`}>{t('saas.eyebrow')}</p>
-                <h2 id="saas-title" className="t-title max-w-[22ch] text-bone">{t('saas.title')}</h2>
-                <p className="mt-4 max-w-2xl t-body text-bone/75">{t('saas.body')}</p>
+                <p className="eyebrow mb-2 text-center">{t('saas.eyebrow').replace(/^\/\s*/, '')}</p>
+                <h2 id="saas-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('saas.title')}</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-center t-body text-bone/75">{t('saas.body')}</p>
                 <ul className="mt-8 grid gap-4 md:grid-cols-3">
                   {[
                     ['free', 5, 3, 100],
                     ['team', 100, 25, 5000],
                     ['agency', 1000, 500, 100000],
                   ].map(([plan, docs, members, questions]) => (
-                    <li key={plan} className="glass rounded-3xl p-6 text-ink">
+                    <li key={plan} className={`landing-card rounded-3xl p-6 text-ink ${plan === 'team' ? 'plan-featured' : ''}`}>
                       <h3 className="t-h3 capitalize text-ink">{plan}</h3>
                       <dl className="mt-4 grid gap-2 text-sm">
                         <div className="flex justify-between gap-4 border-t border-rule pt-2">
@@ -1224,10 +1251,10 @@ function App() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 max-w-2xl text-sm text-bone/60">{t('saas.note')}</p>
+                <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-bone/60">{t('saas.note')}</p>
                 <button
                   type="button"
-                  className={`${acidButton} mt-6`}
+                  className="mx-auto mt-6 flex h-12 items-center gap-2 rounded-full bg-[#2f6df6] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#2158d6]"
                   onClick={openSignup}
                 >
                   {t('signup.open')} <ArrowRight size={18} aria-hidden="true" />
@@ -1235,8 +1262,8 @@ function App() {
               </section>
 
               <section className="mt-16" aria-labelledby="new-title">
-                <p className={`${monoNight} mb-2`}>{t('new.eyebrow')}</p>
-                <h2 id="new-title" className="t-title max-w-[20ch] text-bone">{t('new.title')}</h2>
+                <p className="eyebrow mb-2 text-center">{t('new.eyebrow').replace(/^\/\s*/, '')}</p>
+                <h2 id="new-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('new.title')}</h2>
                 <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <li key={n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2 border-t border-bone/20 pt-4">
@@ -1251,8 +1278,8 @@ function App() {
               </section>
 
               <section className="mt-16 pb-6" aria-labelledby="feat-title">
-                <p className={`${monoNight} mb-2`}>{t('feat.eyebrow')}</p>
-                <h2 id="feat-title" className="t-title max-w-[20ch] text-bone">{t('feat.title')}</h2>
+                <p className="eyebrow mb-2 text-center">{t('feat.eyebrow').replace(/^\/\s*/, '')}</p>
+                <h2 id="feat-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('feat.title')}</h2>
                 <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {[1, 2, 3, 4, 5, 6].map((n) => (
                     <li key={n} className="glass rounded-3xl p-6 text-ink">
