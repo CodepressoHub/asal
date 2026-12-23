@@ -231,3 +231,15 @@ end-to-end approval test as a member and as an admin.
 **Team members and plan usage**
 
 ![Asal settings with plan usage, a team members table with access chips and dates added, an Add member button and the account card](screenshots/settings-plan-usage.png)
+
+**About page**
+
+![Asal About page with the problem, the approach and the technology chips](screenshots/about.png)
+
+**Get to know: the retrieval pipeline in six steps**
+
+![Asal Get to know page with six numbered pipeline steps](screenshots/get-to-know.png)
+
+**Interactive demo: why meaning beats matching (keyword, semantic and hybrid)**
+
+![Asal interactive demo comparing keyword, semantic and hybrid search on an English question and a Malay passage](screenshots/semantic-demo.png)

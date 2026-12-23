@@ -34,7 +34,7 @@ await context.addInitScript(() => {
 })
 const page = await context.newPage()
 const shot = async (name) => {
-  await page.waitForTimeout(name === 'landing' ? 3200 : 700)
+  await page.waitForTimeout(['landing', 'about', 'get-to-know'].includes(name) ? 3200 : 700)
   await page.screenshot({ path: path.join(OUT, `${name}.png`) })
   console.log(`saved ${name}.png`)
 }
@@ -47,6 +47,23 @@ try {
   await page.goto(APP_URL)
   await page.getByRole('button', { name: exact('Sign in') }).first().waitFor()
   await shot('landing')
+  await page.goto(`${APP_URL}/#/about`)
+  await page.reload()
+  await shot('about')
+
+  await page.goto(`${APP_URL}/#/get-to-know`)
+  await page.reload()
+  await shot('get-to-know')
+  await page.getByRole('button', { name: exact('Hybrid') }).first().scrollIntoViewIfNeeded()
+  await page.getByRole('button', { name: exact('Hybrid') }).first().click()
+  await page.getByText(/why meaning beats matching/i).first().evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: path.join(OUT, 'semantic-demo.png') })
+  console.log('saved semantic-demo.png')
+
+  await page.goto(`${APP_URL}/#/`)
+  await page.reload()
+  await page.getByRole('button', { name: exact('Sign in') }).first().waitFor()
 
   await page.getByRole('button', { name: exact('Sign in') }).first().click()
   await page.locator('#signin-form button[type=submit]').click()

@@ -8,6 +8,24 @@ Works with Malay and English documents, in a bilingual interface.
 
 ![Asal answer extracted from a circular, with the question as the headline and the cited passage highlighted beside it](docs/screenshots/ask-answer-citations.png)
 
+## See it in action
+
+![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif)
+
+About 30 seconds: sign in, ask a question, read the answer and check the passage it came from.
+Longer lesson videos for each part of the app are in [frontend/public/learn](frontend/public/learn).
+
+## Key features
+
+| | |
+| --- | --- |
+| **Answers you can check**<br>![Answer with the cited passage highlighted beside it](docs/screenshots/ask-answer-citations.png)<br>Every answer comes from your documents and names the page it used. | **Open the original page**<br>![Source dialog with the highlighted passage above the original PDF](docs/screenshots/source-preview.png)<br>One click shows the cited passage above the original PDF. |
+| **Semantic and keyword search**<br>![Interactive demo comparing keyword, semantic and hybrid search](docs/screenshots/semantic-demo.png)<br>An English question can find a Malay passage when an embedding service is on. | **A library with approvals**<br>![Document library with status filters and file cards](docs/screenshots/documents-library.png)<br>Members' uploads wait for an admin to approve them before anyone can ask about them. |
+| **History you can search**<br>![History table with search, date filters and CSV export](docs/screenshots/history-table.png)<br>Re-ask, review or export past questions and their sources. | **Teams and plan limits**<br>![Settings with plan usage and a members table](docs/screenshots/settings-plan-usage.png)<br>Each organisation is isolated, with roles and usage against its plan. |
+| **A home that starts the work**<br>![Home with greeting, question box, stats and recent activity](docs/screenshots/ask-home.png)<br>Ask, see what needs attention and pick up where you left off. | **Learn how it works**<br>![Get to know page explaining RAG, with an interactive search demo](docs/screenshots/get-to-know.png)<br>Plain-language pages on RAG, search and citations, in English and Malay. |
+
+The sign-in page and the **About** page are in [docs/screenshots](docs/screenshots) as well.
+
 ## Highlights
 
 | Technology | How Asal uses it |
