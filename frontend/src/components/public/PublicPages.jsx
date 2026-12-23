@@ -76,7 +76,7 @@ export function TechChips() {
 }
 
 /* One English question against a Malay passage: keyword, semantic and hybrid side by side. */
-function SemanticDemo() {
+function SemanticDemo({ standalone = false }) {
   const { tech } = usePublicCopy()
   const { demo } = tech
   const [mode, setMode] = useState('keyword')
@@ -85,8 +85,8 @@ function SemanticDemo() {
   const strength = { keyword: '4%', semantic: '78%', hybrid: '94%' }[mode]
 
   return (
-    <div className="mt-10 rounded-[24px] bg-white p-5 text-[#1a1a1a] sm:p-7">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#5b6100]">{demo.eyebrow}</p>
+    <div className={`rounded-[24px] p-5 text-[#1a1a1a] sm:p-7 ${standalone ? "landing-card" : "mt-10 bg-white"}`}>
+      <p className="eyebrow">{demo.eyebrow}</p>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={demo.eyebrow}>
         {Object.entries(demo.modes).map(([key, [name]]) => (
           <button
@@ -197,12 +197,12 @@ function Marked({ text, mark }) {
 function PageHeader({ label, title, mark, lead, children }) {
   return (
     <header className="mt-12">
-      <p className={pill}>{label.replace(/^\/\s*/, '')}</p>
-      <h1 className="mt-4 t-hero max-w-[18ch] text-ink">
+      <p className={`${pill} anim-rise`}>{label.replace(/^\/\s*/, '')}</p>
+      <h1 className="anim-rise mt-4 t-hero max-w-[18ch] text-ink" style={{ "--d": "0.12s" }}>
         <Marked text={title} mark={mark} />
       </h1>
-      <p className="mt-6 max-w-2xl t-lead text-ink-soft">{lead}</p>
-      {children}
+      <p className="anim-rise mt-6 max-w-2xl t-lead text-ink-soft" style={{ "--d": "0.25s" }}>{lead}</p>
+      <div className="anim-rise" style={{ "--d": "0.4s" }}>{children}</div>
     </header>
   )
 }
@@ -213,9 +213,9 @@ function SectionTitle({ children }) {
 
 function Steps({ items, columns }) {
   return (
-    <ol className={`mt-8 grid gap-4 ${columns}`}>
+    <ol data-stagger className={`mt-8 grid gap-4 ${columns}`}>
       {items.map(([title, body], index) => (
-        <li key={title} className="rounded-[20px] border border-[#ececec] bg-white p-5 transition-colors hover:border-[#9db9ff]">
+        <li key={title} className="rounded-[20px] landing-card p-5">
           <span className="inline-grid size-8 place-items-center rounded-lg bg-[#2f6df6] text-sm font-bold text-white">{index + 1}</span>
           <h3 className="mt-3 text-base font-semibold text-ink">{title}</h3>
           <p className="mt-1 text-sm text-ink-soft">{body}</p>
@@ -227,7 +227,7 @@ function Steps({ items, columns }) {
 
 function StackBand({ title }) {
   return (
-    <section className="mt-16 rounded-[28px] bg-[#0e1a3d] p-6 text-white sm:p-10">
+    <section data-reveal className="mt-16 rounded-[28px] bg-[#0e1a3d] p-6 text-white sm:p-10">
       <h2 className="text-3xl font-semibold tracking-tight">{title}</h2>
       <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {STACK.map(([group, items]) => (
@@ -258,11 +258,11 @@ export function AboutPage() {
         <TechChips />
       </PageHeader>
 
-      <ul className="mt-12 grid gap-4 md:grid-cols-2">
+      <ul data-stagger className="mt-12 grid gap-4 md:grid-cols-2">
         {about.why.map(([title, body], index) => {
           const Icon = whyIcons[index] || Lightbulb
           return (
-            <li key={title} className="rounded-[20px] border border-[#ececec] bg-white p-6">
+            <li key={title} className="rounded-[20px] landing-card p-6">
               <span aria-hidden="true" className="inline-grid size-10 place-items-center rounded-xl bg-[#2f6df6] text-white">
                 <Icon size={18} strokeWidth={2} />
               </span>
@@ -273,12 +273,12 @@ export function AboutPage() {
         })}
       </ul>
 
-      <div className="mt-16 grid gap-4 lg:grid-cols-2">
+      <div data-stagger className="mt-16 grid gap-4 lg:grid-cols-2">
         {[
           [about.worksTitle, about.works, true],
           [about.notTitle, about.not, false],
         ].map(([title, items, works]) => (
-          <section key={title} className="rounded-[20px] border border-[#ececec] bg-white p-6 sm:p-8">
+          <section key={title} className="rounded-[20px] landing-card p-6 sm:p-8">
             <h2 className="text-2xl font-semibold tracking-tight text-ink">{title}</h2>
             <ul className="mt-5 grid gap-3">
               {items.map((item) => (
@@ -299,7 +299,7 @@ export function AboutPage() {
 
       <StackBand title={about.stackTitle} />
 
-      <section className="mt-16 rounded-[20px] border border-[#ececec] bg-white p-6 sm:p-8">
+      <section data-reveal className="mt-16 rounded-[20px] landing-card p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="inline-grid size-10 place-items-center rounded-xl bg-[#2f6df6] text-white">
             <ShieldCheck size={18} strokeWidth={2} />
@@ -330,15 +330,15 @@ export function GetToKnowPage({ onSignup }) {
 
       <Steps items={tech.steps} columns="sm:grid-cols-2 lg:grid-cols-3" />
 
-      <section className="mt-16">
+      <section data-reveal className="mt-16">
         <SectionTitle>{start.searchTitle}</SectionTitle>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul data-stagger className="mt-6 grid gap-4 md:grid-cols-3">
           {start.search.map(([title, body], index) => {
             const featured = index === start.search.length - 1
             return (
               <li
                 key={title}
-                className={`rounded-[20px] p-6 ${featured ? 'bg-[#0e1a3d] text-white' : 'border border-[#ececec] bg-white'}`}
+                className={`rounded-[20px] p-6 ${featured ? 'bg-[#0e1a3d] text-white' : 'landing-card'}`}
               >
                 <h3 className={`text-lg font-semibold ${featured ? 'text-[#8fb2ff]' : 'text-ink'}`}>{title}</h3>
                 <p className={`mt-2 text-base ${featured ? 'text-white/75' : 'text-ink-soft'}`}>{body}</p>
@@ -346,16 +346,16 @@ export function GetToKnowPage({ onSignup }) {
             )
           })}
         </ul>
-        <div className="mt-4 rounded-[28px] bg-[#0e1a3d] p-3 sm:p-4 [&>div]:mt-0">
-          <SemanticDemo />
+        <div data-reveal className="mt-4 [&>div]:mt-0">
+          <SemanticDemo standalone />
         </div>
       </section>
 
-      <section className="mt-16">
+      <section data-reveal className="mt-16">
         <SectionTitle>{start.termsTitle}</SectionTitle>
-        <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+        <dl data-stagger className="mt-6 grid gap-4 sm:grid-cols-2">
           {start.terms.map(([term, meaning]) => (
-            <div key={term} className="rounded-[20px] border border-[#ececec] bg-white p-5">
+            <div key={term} className="rounded-[20px] landing-card p-5">
               <dt>
                 <span className="inline-flex rounded-full bg-[#2f6df6] px-3 py-1 text-sm font-semibold text-white">{term}</span>
               </dt>
@@ -365,7 +365,7 @@ export function GetToKnowPage({ onSignup }) {
         </dl>
       </section>
 
-      <section className="mt-16">
+      <section data-reveal className="mt-16">
         <SectionTitle>{start.tryTitle}</SectionTitle>
         <Steps items={start.tryIt} columns="sm:grid-cols-2 lg:grid-cols-4" />
         <button type="button" className={`${solidLink} mt-6`} onClick={onSignup}>
@@ -373,11 +373,11 @@ export function GetToKnowPage({ onSignup }) {
         </button>
       </section>
 
-      <section className="mt-16">
+      <section data-reveal className="mt-16">
         <SectionTitle>{start.faqTitle}</SectionTitle>
-        <div className="mt-6 grid max-w-3xl gap-3">
+        <div data-stagger className="mt-6 grid max-w-3xl gap-3">
           {start.faq.map(([question, answer]) => (
-            <details key={question} className="group rounded-[20px] border border-[#ececec] bg-white p-5 open:border-[#9db9ff]">
+            <details key={question} className="group rounded-[20px] landing-card p-5 open:border-[#9db9ff]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {question}
                 <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#f4f4f4] text-[#111] transition-transform group-open:rotate-45 group-open:bg-[#2f6df6] group-open:text-white">

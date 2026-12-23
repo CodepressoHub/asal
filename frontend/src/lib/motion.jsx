@@ -4,7 +4,8 @@ const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').ma
 
 /**
  * Scroll reveals for the public pages. Marks the page `motion-ok`, then adds `is-in`
- * to every [data-reveal] element as it scrolls into view. Children of a [data-stagger]
+ * to every [data-reveal] element while it is in view and removes it once the element
+ * is fully off screen, so the animation plays again when scrolling back up. Children of a [data-stagger]
  * element get an index (--i) so they can arrive one after another.
  * Renders nothing; with reduced motion it does nothing, so content stays visible.
  */
@@ -20,12 +21,11 @@ export function RevealObserver({ page }) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('is-in')
-          observer.unobserve(entry.target)
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.12) entry.target.classList.add('is-in')
+          else if (!entry.isIntersecting) entry.target.classList.remove('is-in')
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      { threshold: [0, 0.12], rootMargin: '0px 0px -8% 0px' },
     )
     root.querySelectorAll('[data-reveal], [data-stagger]').forEach((element) => observer.observe(element))
     return () => {
