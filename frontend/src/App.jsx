@@ -218,7 +218,6 @@ function App() {
   const [workspace, setWorkspace] = useState(null) // { organisation, usage }
   const [members, setMembers] = useState([])
   const [newMember, setNewMember] = useState({ name: '', email: '', password: '' })
-  const [walkthroughFormat, setWalkthroughFormat] = useState('webm')
   const [uploadTitle, setUploadTitle] = useState('')
   const [file, setFile] = useState(null)
   const [loading, setLoading] = useState('')
@@ -1178,117 +1177,6 @@ function App() {
               </div>
 
               <TechStrip />
-
-              <section data-reveal className="mt-16 grid items-center gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" aria-labelledby="tut-title">
-                <div>
-                  <p className={`eyebrow mb-2`}>{t('tut.eyebrow').replace(/^\/\s*/, '')}</p>
-                  <h2 id="tut-title" className="t-title text-bone">{t('tut.title')}</h2>
-                  <p className="mt-4 max-w-md t-body text-bone/75">{t('tut.body')}</p>
-                </div>
-                {walkthroughFormat === null ? (
-                  <p className="glass grid aspect-video place-items-center rounded-3xl p-6 text-center text-sm text-ink-soft">{t('tut.fallback')}</p>
-                ) : (
-                  <video
-                    className="aspect-video w-full rounded-3xl bg-black"
-                    src={`/learn/ask-1.${walkthroughFormat}`}
-                    controls
-                    preload="metadata"
-                    playsInline
-                    onError={() => setWalkthroughFormat(walkthroughFormat === 'webm' ? 'mp4' : null)}
-                  >
-                    <track kind="captions" src="/learn/ask-1.en.vtt" srcLang="en" label="English" default={lang === 'en'} />
-                    <track kind="captions" src="/learn/ask-1.ms.vtt" srcLang="ms" label="Bahasa Melayu" default={lang === 'ms'} />
-                  </video>
-                )}
-              </section>
-
-              <section data-reveal className="mt-16 grid items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" aria-labelledby="sem-title">
-                <div>
-                  <p className={`eyebrow mb-2`}>{t('sem.eyebrow').replace(/^\/\s*/, '')}</p>
-                  <h2 id="sem-title" className="t-title text-bone">{t('sem.title')}</h2>
-                  <p className="mt-4 max-w-md t-body text-bone/75">{t('sem.body')}</p>
-                </div>
-                <ul data-stagger className="grid gap-4">
-                  {[1, 2].map((n) => (
-                    <li key={n} className="glass rounded-3xl p-5 text-ink sm:p-6">
-                      <p className="font-mono text-xs uppercase tracking-widest text-faint">{t(`sem.${n}.label`)}</p>
-                      <p className="mt-2 t-lead text-ink">“{t(`sem.${n}.q`)}”</p>
-                      <p className="mt-3 flex items-start gap-2 text-sm text-ink-soft">
-                        <ArrowRight size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-stamp" />
-                        <span>{t(`sem.${n}.a`)}</span>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section data-reveal className="mt-16" aria-labelledby="saas-title">
-                <p className="eyebrow mb-2 text-center">{t('saas.eyebrow').replace(/^\/\s*/, '')}</p>
-                <h2 id="saas-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('saas.title')}</h2>
-                <p className="mx-auto mt-4 max-w-2xl text-center t-body text-bone/75">{t('saas.body')}</p>
-                <ul data-stagger className="mt-8 grid gap-4 md:grid-cols-3">
-                  {[
-                    ['free', 5, 3, 100],
-                    ['team', 100, 25, 5000],
-                    ['agency', 1000, 500, 100000],
-                  ].map(([plan, docs, members, questions]) => (
-                    <li key={plan} className={`landing-card rounded-3xl p-6 text-ink ${plan === 'team' ? 'plan-featured' : ''}`}>
-                      <h3 className="t-h3 capitalize text-ink">{plan}</h3>
-                      <dl className="mt-4 grid gap-2 text-sm">
-                        <div className="flex justify-between gap-4 border-t border-rule pt-2">
-                          <dt className="text-ink-soft">{t('ws.documents')}</dt>
-                          <dd className="font-mono text-ink">{docs.toLocaleString()}</dd>
-                        </div>
-                        <div className="flex justify-between gap-4 border-t border-rule pt-2">
-                          <dt className="text-ink-soft">{t('ws.members')}</dt>
-                          <dd className="font-mono text-ink">{members.toLocaleString()}</dd>
-                        </div>
-                        <div className="flex justify-between gap-4 border-t border-rule pt-2">
-                          <dt className="text-ink-soft">{t('saas.perMonth')}</dt>
-                          <dd className="font-mono text-ink">{questions.toLocaleString()}</dd>
-                        </div>
-                      </dl>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-bone/60">{t('saas.note')}</p>
-                <button
-                  type="button"
-                  className="mx-auto mt-6 flex h-12 items-center gap-2 rounded-full bg-[#2f6df6] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#2158d6]"
-                  onClick={openSignup}
-                >
-                  {t('signup.open')} <ArrowRight size={18} aria-hidden="true" />
-                </button>
-              </section>
-
-              <section data-reveal className="mt-16" aria-labelledby="new-title">
-                <p className="eyebrow mb-2 text-center">{t('new.eyebrow').replace(/^\/\s*/, '')}</p>
-                <h2 id="new-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('new.title')}</h2>
-                <ul data-stagger className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <li key={n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2 border-t border-bone/20 pt-4">
-                      <span className="font-mono text-xs text-acid">+{n}</span>
-                      <div>
-                        <h3 className="t-h3 text-bone">{t(`new.${n}.t`)}</h3>
-                        <p className="mt-1 text-sm text-bone/70">{t(`new.${n}.b`)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section data-reveal className="mt-16 pb-6" aria-labelledby="feat-title">
-                <p className="eyebrow mb-2 text-center">{t('feat.eyebrow').replace(/^\/\s*/, '')}</p>
-                <h2 id="feat-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('feat.title')}</h2>
-                <ul data-stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {[1, 2, 3, 4, 5, 6].map((n) => (
-                    <li key={n} className="glass rounded-3xl p-6 text-ink">
-                      <h3 className="t-h3 text-ink">{t(`feat.${n}.t`)}</h3>
-                      <p className="mt-2 text-sm text-ink-soft">{t(`feat.${n}.b`)}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
             </>
           )}
         </div>
