@@ -214,7 +214,7 @@ end-to-end approval test as a member and as an admin.
 
 **Answer with page-level citations (extracted passage, no AI)**
 
-![Asal answer extracted from a circular, with the question highlighted as the headline and the cited passage beside it](screenshots/ask-answer-citations.png)
+![Asal answer extracted from a circular, with the question highlighted as the headline and the cited passage beside it](screenshots/ask-answer.png)
 
 **Cited passage beside the original PDF**
 
