@@ -1,0 +1,68 @@
+# Local development only: debug mode and throwaway database passwords.
+# Ports are bound to 127.0.0.1 so nothing is reachable from your network.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: asal
+      MYSQL_USER: asal
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-psecret"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  api:
+    restart: on-failure
+    build:
+      context: ./backend
+    environment:
+      APP_NAME: Asal
+      APP_ENV: local
+      # Left empty, a fresh key is generated at each start. Set APP_KEY to keep one.
+      APP_KEY: ${APP_KEY:-}
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:5173
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: asal
+      DB_USERNAME: asal
+      DB_PASSWORD: secret
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - backend-storage:/var/www/html/storage
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: >
+      sh -c "export APP_KEY=$${APP_KEY:-$$(php artisan key:generate --show)} &&
+             php artisan migrate --force --seed &&
+             php artisan serve --host=0.0.0.0 --port=8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000/api
+    ports:
+      - "127.0.0.1:5173:80"
+    volumes:
+      # Lesson videos live outside the image: record with `npm run record:demo`, no rebuild needed.
+      - ./frontend/public/learn:/usr/share/nginx/html/learn:ro
+    depends_on:
+      - api
+
+volumes:
+  mysql-data:
+  backend-storage:

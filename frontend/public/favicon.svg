@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="12" fill="#1d2340"/>
+  <text x="8" y="35" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="29" font-weight="700" fill="#ffffff">A</text>
+  <circle cx="34" cy="14" r="7.5" fill="#3556e0"/>
+  <text x="34" y="17.2" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+</svg>

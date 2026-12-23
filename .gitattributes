@@ -1,0 +1,6 @@
+# Working notes stay out of source archives, so a clean public copy never includes them.
+pending.md export-ignore
+
+# Shell scripts must keep LF line endings, even when checked out on Windows.
+*.sh text eol=lf
+notes.md export-ignore

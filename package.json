@@ -1,0 +1,10 @@
+{
+  "name": "asal-dev",
+  "private": true,
+  "scripts": {
+    "dev": "bun run dev:all",
+    "dev:all":"bun run --parallel dev:backend dev:frontend",
+    "dev:backend": "cd backend/public && php -d max_execution_time=300 -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+    "dev:frontend": "cd frontend && bun run dev"
+  }
+}
