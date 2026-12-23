@@ -76,7 +76,11 @@ try {
   await page.getByRole('button', { name: /new question/i }).waitFor()
   await page.locator('article').first().waitFor()
   await page.waitForTimeout(1500)
+  // Taller window for this one so the whole answer and its cited passage fit above the question box.
+  await page.setViewportSize({ width: 1280, height: 1060 })
+  await page.waitForTimeout(800)
   await shot('ask-answer-citations')
+  await page.setViewportSize({ width: 1280, height: 800 })
 
   await page.getByRole('button', { name: /open original/i }).first().click()
   await page.locator('#source-title').waitFor()
