@@ -80,6 +80,18 @@ async function seed() {
     form.append('document', new Blob([text], { type: 'text/plain' }), `${title}.txt`)
     await api('/documents', { method: 'POST', token, body: form })
   }
+  if (mode === 'screens') {
+    // A member's upload waiting for approval, so the screenshots show the approval workflow too.
+    const member = await api('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'user@asal.test', password: 'password' }),
+    })
+    const form = new FormData()
+    form.append('title', 'Borang Permohonan Latihan (draf)')
+    form.append('document', new Blob(['Draf borang untuk memohon kursus latihan. Pegawai mengisi nama, jawatan dan kursus yang dipohon, kemudian menghantar kepada Ketua Bahagian untuk kelulusan.'], { type: 'text/plain' }), 'borang-permohonan-latihan.txt')
+    await api('/documents', { method: 'POST', token: member.token, body: form })
+  }
   await api('/questions', {
     method: 'POST',
     token,
