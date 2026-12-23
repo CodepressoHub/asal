@@ -34,7 +34,7 @@ await context.addInitScript(() => {
 })
 const page = await context.newPage()
 const shot = async (name) => {
-  await page.waitForTimeout(700)
+  await page.waitForTimeout(name === 'landing' ? 3200 : 700)
   await page.screenshot({ path: path.join(OUT, `${name}.png`) })
   console.log(`saved ${name}.png`)
 }

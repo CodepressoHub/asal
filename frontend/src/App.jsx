@@ -49,6 +49,7 @@ import LangSwitch from './components/LangSwitch.jsx'
 import Wordmark from './components/Wordmark.jsx'
 import LearnPage from './components/learn/LearnPage.jsx'
 import { AboutPage, Badge, GetToKnowPage, PublicNav, TechStrip } from './components/public/PublicPages.jsx'
+import { CountUp, RevealObserver } from './lib/motion.jsx'
 import { learnText } from './content/lessons.js'
 import { policyContent, policyList } from './content/policies.js'
 import { useI18n } from './i18n/context.js'
@@ -975,8 +976,9 @@ function App() {
 
     return (
       <main className="app-flat landing min-h-screen text-ink lg:p-4">
+        <RevealObserver page={publicPage} />
         <div className="mx-auto flex min-h-screen max-w-[1360px] flex-col border border-[#e8e8ec] bg-white px-5 py-5 sm:px-10 lg:min-h-[calc(100vh-2rem)] lg:rounded-[28px] lg:px-12 lg:shadow-[0_24px_60px_-30px_rgba(16,24,40,0.25)]">
-          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pb-5">
+          <header className="anim-rise flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pb-5">
             <a href="#/" className="no-underline">
               <Wordmark />
             </a>
@@ -1001,21 +1003,19 @@ function App() {
             <>
               <div className="mt-8 grid flex-1 grid-cols-1 content-start gap-x-12 gap-y-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_420px]">
                 <div className="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
-                  <div className="mb-5">
+                  <div className="anim-rise mb-5" style={{ "--d": "0.15s" }}>
                     <Badge />
                   </div>
                   <h1 className="t-hero text-ink">
-                    {t('login.l1')}
-                    <br />
-                    {t('login.l2a')}<span className="em">{t('login.l2em')}</span>{t('login.l2b')}
-                    <br />
-                    <span className="em">{t('login.l3')}</span>
+                    <span className="hl"><span className="hl-in" style={{ '--d': '0.25s' }}>{t('login.l1')}</span></span>
+                    <span className="hl"><span className="hl-in" style={{ '--d': '0.4s' }}>{t('login.l2a')}<span className="em">{t('login.l2em')}</span>{t('login.l2b')}</span></span>
+                    <span className="hl"><span className="hl-in" style={{ '--d': '0.55s' }}><span className="em">{t('login.l3')}</span></span></span>
                   </h1>
 
-                  <p className="mt-6 max-w-md t-body text-bone/75">
+                  <p className="anim-rise mt-6 max-w-md t-body text-bone/75" style={{ '--d': '0.7s' }}>
                     {t('login.blurb')}
                   </p>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ "--d": "0.85s" }}>
                     <button
                       type="button"
                       className="inline-flex h-12 items-center gap-2 rounded-full bg-[#2f6df6] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#2158d6]"
@@ -1032,17 +1032,17 @@ function App() {
                       {t('land.watch')}
                     </button>
                   </div>
-                  <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+                  <dl className="anim-rise mt-10 flex flex-wrap gap-x-10 gap-y-4" style={{ "--d": "1s" }}>
                     {[[24, 1], [2, 2], [5, 3]].map(([value, n]) => (
                       <div key={n}>
-                        <dd className="text-3xl font-semibold tracking-tight text-ink">{value}</dd>
+                        <dd className="text-3xl font-semibold tracking-tight text-ink"><CountUp to={value} delay={1100} /></dd>
                         <dt className="mt-1 text-sm text-faint">{t(`land.stat.${n}`)}</dt>
                       </div>
                     ))}
                   </dl>
                 </div>
 
-                <section className="order-2 min-w-0 self-start landing-card rounded-[28px] p-5 text-ink sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-3" aria-labelledby="signin-title">
+                <section className="anim-pop order-2 min-w-0 self-start landing-card rounded-[28px] p-5 text-ink sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-3" aria-labelledby="signin-title">
                   <p className="eyebrow mb-2">{t('login.eyebrow').replace(/^\/\s*/, '')}</p>
                   <h2 id="signin-title" className="t-h2 text-ink">
                     {t('login.title')}
@@ -1166,7 +1166,7 @@ function App() {
                   )}
                 </section>
 
-                <div className="relative order-3 min-w-0 max-w-2xl lg:col-start-1 lg:row-start-2 lg:mt-4">
+                <div className="anim-float relative order-3 min-w-0 max-w-2xl lg:col-start-1 lg:row-start-2 lg:mt-4" style={{ "--d": "1.15s" }}>
                   <p className={`eyebrow mb-4`}>{t('login.example').replace(/^\/\s*/, '')}</p>
                   <div className="folio-stack" data-sheets="3">
                     <div className="landing-card rounded-[24px] p-5 text-ink sm:p-8">
@@ -1179,7 +1179,7 @@ function App() {
 
               <TechStrip />
 
-              <section className="mt-16 grid items-center gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" aria-labelledby="tut-title">
+              <section data-reveal className="mt-16 grid items-center gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" aria-labelledby="tut-title">
                 <div>
                   <p className={`eyebrow mb-2`}>{t('tut.eyebrow').replace(/^\/\s*/, '')}</p>
                   <h2 id="tut-title" className="t-title text-bone">{t('tut.title')}</h2>
@@ -1202,13 +1202,13 @@ function App() {
                 )}
               </section>
 
-              <section className="mt-16 grid items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" aria-labelledby="sem-title">
+              <section data-reveal className="mt-16 grid items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" aria-labelledby="sem-title">
                 <div>
                   <p className={`eyebrow mb-2`}>{t('sem.eyebrow').replace(/^\/\s*/, '')}</p>
                   <h2 id="sem-title" className="t-title text-bone">{t('sem.title')}</h2>
                   <p className="mt-4 max-w-md t-body text-bone/75">{t('sem.body')}</p>
                 </div>
-                <ul className="grid gap-4">
+                <ul data-stagger className="grid gap-4">
                   {[1, 2].map((n) => (
                     <li key={n} className="glass rounded-3xl p-5 text-ink sm:p-6">
                       <p className="font-mono text-xs uppercase tracking-widest text-faint">{t(`sem.${n}.label`)}</p>
@@ -1222,11 +1222,11 @@ function App() {
                 </ul>
               </section>
 
-              <section className="mt-16" aria-labelledby="saas-title">
+              <section data-reveal className="mt-16" aria-labelledby="saas-title">
                 <p className="eyebrow mb-2 text-center">{t('saas.eyebrow').replace(/^\/\s*/, '')}</p>
                 <h2 id="saas-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('saas.title')}</h2>
                 <p className="mx-auto mt-4 max-w-2xl text-center t-body text-bone/75">{t('saas.body')}</p>
-                <ul className="mt-8 grid gap-4 md:grid-cols-3">
+                <ul data-stagger className="mt-8 grid gap-4 md:grid-cols-3">
                   {[
                     ['free', 5, 3, 100],
                     ['team', 100, 25, 5000],
@@ -1261,10 +1261,10 @@ function App() {
                 </button>
               </section>
 
-              <section className="mt-16" aria-labelledby="new-title">
+              <section data-reveal className="mt-16" aria-labelledby="new-title">
                 <p className="eyebrow mb-2 text-center">{t('new.eyebrow').replace(/^\/\s*/, '')}</p>
                 <h2 id="new-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('new.title')}</h2>
-                <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+                <ul data-stagger className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <li key={n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2 border-t border-bone/20 pt-4">
                       <span className="font-mono text-xs text-acid">+{n}</span>
@@ -1277,10 +1277,10 @@ function App() {
                 </ul>
               </section>
 
-              <section className="mt-16 pb-6" aria-labelledby="feat-title">
+              <section data-reveal className="mt-16 pb-6" aria-labelledby="feat-title">
                 <p className="eyebrow mb-2 text-center">{t('feat.eyebrow').replace(/^\/\s*/, '')}</p>
                 <h2 id="feat-title" className="t-title mx-auto max-w-[24ch] text-center text-bone">{t('feat.title')}</h2>
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul data-stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {[1, 2, 3, 4, 5, 6].map((n) => (
                     <li key={n} className="glass rounded-3xl p-6 text-ink">
                       <h3 className="t-h3 text-ink">{t(`feat.${n}.t`)}</h3>

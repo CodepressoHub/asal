@@ -138,7 +138,7 @@ export function TechStrip() {
   const { tech } = usePublicCopy()
 
   return (
-    <section className="relative mt-16 overflow-hidden rounded-[28px] bg-[#0e1a3d] p-6 text-white sm:p-10" aria-labelledby="tech-title">
+    <section data-reveal className="relative mt-16 overflow-hidden rounded-[28px] bg-[#0e1a3d] p-6 text-white sm:p-10" aria-labelledby="tech-title">
       <p className="relative text-xs font-semibold uppercase tracking-wide text-[#8fb2ff]">{tech.eyebrow.replace(/^\/\s*/, '')}</p>
       <h2 id="tech-title" className="relative mt-2 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
         <span className="rounded-lg bg-[#2f6df6] px-1.5 text-white [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">{tech.titleA}</span>
