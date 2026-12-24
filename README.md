@@ -8,7 +8,7 @@ Works with Malay and English documents, in a bilingual interface.
 
 ## See it in action
 
-![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif?v=20261224a)
+![Short screen recording: sign in, ask a question, read the cited answer and open the source](docs/demo.gif?v=20261224b)
 
 About 30 seconds: sign in, ask a question, read the answer and check the passage it came from.
 Longer lesson videos for each part of the app are in [frontend/public/learn](frontend/public/learn).
