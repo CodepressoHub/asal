@@ -57,12 +57,6 @@ try {
   await page.goto(`${APP_URL}/#/get-to-know`)
   await page.reload()
   await shot('get-to-know')
-  await page.getByRole('button', { name: exact('Hybrid') }).first().scrollIntoViewIfNeeded()
-  await page.getByRole('button', { name: exact('Hybrid') }).first().click()
-  await page.getByText(/why meaning beats matching/i).first().evaluate((el) => el.scrollIntoView({ block: 'center' }))
-  await page.waitForTimeout(1500)
-  await page.screenshot({ path: path.join(OUT, 'semantic-demo.png') })
-  console.log('saved semantic-demo.png')
 
   await page.goto(`${APP_URL}/#/`)
   await page.reload()
