@@ -212,10 +212,6 @@ end-to-end approval test as a member and as an admin.
 
 ![Asal home with a time-of-day greeting, the question box, a stats bar, a top-priority card, recent document tiles, recent questions and recent activity](screenshots/ask-home.png)
 
-**Answer with page-level citations (extracted passage, no AI)**
-
-![Asal answer extracted from a circular, with the question highlighted as the headline and the cited passage beside it](screenshots/ask-answer.png)
-
 **Cited passage beside the original PDF**
 
 ![Asal source dialog showing the highlighted passage above the original PDF](screenshots/source-preview.png)

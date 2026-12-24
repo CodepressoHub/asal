@@ -23,16 +23,9 @@ Longer lesson videos for each part of the app are in [frontend/public/learn](fro
       A clear first impression, in English and Malay, with About and Get to know pages.
     </td>
     <td width="50%" valign="top">
-      <b>Answers you can check</b><br>
-      <img src="docs/screenshots/ask-answer.png?v=20261224a" alt="Answer with the cited passage highlighted beside it" width="100%"><br>
-      Every answer comes from your documents and names the page it used.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center">
       <b>Open the original page</b><br>
-      <img src="docs/screenshots/source-preview.png?v=20261224a" alt="Source dialog with the highlighted passage above the original PDF" width="50%"><br>
-      One click shows the cited passage above the original PDF.
+      <img src="docs/screenshots/source-preview.png?v=20261224a" alt="Source dialog with the highlighted passage above the original PDF" width="100%"><br>
+      One click shows the cited passage above the original PDF. Every answer names the page it used.
     </td>
   </tr>
   <tr>

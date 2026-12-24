@@ -82,7 +82,6 @@ try {
   await page.setViewportSize({ width: WIDTH, height: process.env.SHOT_W ? HEIGHT : Math.min(HEIGHT + 200 + extra + 24, 1900) })
   await page.waitForTimeout(900)
   console.log(`answer window height: ${1000 + extra + 24}`)
-  await shot('ask-answer')
   await page.setViewportSize({ width: WIDTH, height: HEIGHT })
 
   if (process.env.DEBUG_SHOTS) console.log('BUTTONS:', JSON.stringify((await page.locator('button, a').allInnerTexts()).map((t) => t.trim()).filter(Boolean)), 'URL:', page.url())
